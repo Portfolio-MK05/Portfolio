@@ -2,7 +2,7 @@
 
 **An ultra-lightweight native Windows utility for automatic secondary-monitor sleep and wake.**
 
-![Windows](https://img.shields.io/badge/Windows-11-blue) ![C++](https://img.shields.io/badge/C%2B%2B-17-blue) ![Version](https://img.shields.io/badge/version-2.2-informational)
+![Windows](https://img.shields.io/badge/Windows-11-blue) ![C++](https://img.shields.io/badge/C%2B%2B-17-blue) ![Version](https://img.shields.io/badge/version-2.2-informational) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Keep your secondary display asleep when it is empty, and wake it when a window moves onto it. Visible application windows keep the display awake, even without mouse activity.
 
@@ -45,3 +45,7 @@ This source revision was not compiled or run on Windows in the authoring environ
 
 ## Application icon
 The embedded icon is in icon.ico and resources.rc. CMake compiles the resource into the EXE. The settings window and notification tray use resource 101. Rebuild with build.bat.
+
+## License
+
+Smart Monitor Sleep is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Mikołaj Kwiatkowski. This license applies to this project, not the surrounding portfolio.
