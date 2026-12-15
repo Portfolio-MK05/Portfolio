@@ -2,7 +2,7 @@
 
 **An ultra-lightweight native Windows utility for automatic secondary-monitor sleep and wake.**
 
-![Windows](https://img.shields.io/badge/Windows-11-blue) ![C++](https://img.shields.io/badge/C%2B%2B-17-blue) ![Version](https://img.shields.io/badge/version-2.1-informational)
+![Windows](https://img.shields.io/badge/Windows-11-blue) ![C++](https://img.shields.io/badge/C%2B%2B-17-blue) ![Version](https://img.shields.io/badge/version-2.2-informational)
 
 Keep your secondary display asleep when it is empty, and wake it when a window moves onto it. Visible application windows keep the display awake, even without mouse activity.
 
@@ -15,9 +15,17 @@ Keep your secondary display asleep when it is empty, and wake it when a window m
 - Native Win32 interface with light, dark and system themes.
 - Emergency wake shortcut: **Ctrl + Alt + F12** (also pauses automation).
 
+## Download and trust
+
+- [Windows x64 executable](https://github.com/Portfolio-MK05/Portfolio/releases/download/smart-monitor-sleep-latest/SmartMonitorSleep.exe)
+- [SHA-256 checksum](https://github.com/Portfolio-MK05/Portfolio/releases/download/smart-monitor-sleep-latest/SmartMonitorSleep.exe.sha256)
+- [Public build history](https://github.com/Portfolio-MK05/Portfolio/actions/workflows/smart-monitor-sleep.yml)
+
+Portable application; no installer or administrator privileges required for normal operation. The executable is unsigned and Windows SmartScreen may warn about an unknown publisher. File metadata and checksums are not digital signatures. Verify the download with PowerShell: `Get-FileHash .\SmartMonitorSleep.exe -Algorithm SHA256` and compare with the published checksum. Do not ignore malware detections.
+
 ## Build and run
 
-Install Visual Studio with Desktop development with C++ and CMake. From an x64 Developer Command Prompt, run `build.bat` in this directory. Launch the resulting `SmartMonitorSleep.exe`. Double-click the tray icon to configure the application.
+Install Visual Studio with Desktop development with C++ and CMake. From an x64 Developer Command Prompt, run `build.bat` in this directory. Launch the resulting `SmartMonitorSleep.exe`. The settings window opens on manual launch. Closing it leaves the utility in the notification area; choose Exit from its tray menu to stop it. Launching the EXE again opens the existing instance. Windows startup uses --background; existing users should toggle startup off and on to update the old startup entry.
 
 ## Performance
 

@@ -20,10 +20,18 @@ jobs:
         run: cmake -S Smart-Monitor-Sleep -B build-sms -G "Visual Studio 17 2022" -A x64
       - name: Build Release
         run: cmake --build build-sms --config Release
+      - name: Generate SHA-256 checksum
+        shell: pwsh
+        run: |
+          $file = 'build-sms/Release/SmartMonitorSleep.exe'
+          $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  SmartMonitorSleep.exe" | Set-Content "$file.sha256" -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
           name: SmartMonitorSleep-windows-x64
-          path: build-sms/Release/SmartMonitorSleep.exe
+          path: |
+            build-sms/Release/SmartMonitorSleep.exe
+            build-sms/Release/SmartMonitorSleep.exe.sha256
           if-no-files-found: error
       - name: Publish executable
         shell: pwsh
@@ -36,5 +44,5 @@ jobs:
             gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'Smart Monitor Sleep - Windows x64' --notes 'Automated Release build of Smart Monitor Sleep for Windows x64.' --latest=false
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          gh release upload $tag build-sms/Release/SmartMonitorSleep.exe --clobber --repo $env:GITHUB_REPOSITORY
+          gh release upload $tag build-sms/Release/SmartMonitorSleep.exe build-sms/Release/SmartMonitorSleep.exe.sha256 --clobber --repo $env:GITHUB_REPOSITORY
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
