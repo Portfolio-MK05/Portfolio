@@ -58,6 +58,13 @@ h1{font-size:clamp(2.4rem,9vw,5rem);line-height:1;letter-spacing:-.04em;margin:8
 .links span{grid-column:1;color:var(--mut);font-size:.95rem}
 .links i{grid-row:1/3;grid-column:2;font-style:normal;color:var(--ac);font-size:1.4rem}
 
+.project-feature{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:16px}
+.project-feature header{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.project-feature img{width:64px;height:64px;object-fit:contain}
+.project-feature h3{margin:0;font-size:1.45rem}
+.project-feature .tags{color:var(--ac);font-size:.85rem;margin:0}
+.project-feature .cta{margin-top:18px}
+.project-feature .btn{font-size:.9rem}
 /* umiejętności */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .skills div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
@@ -119,6 +126,16 @@ footer a{color:var(--ink)}
 
   <section id="projekty">
     <h2 data-i18n="proj_h">Projekty</h2>
+    <article class="project-feature">
+      <header><img src="Smart-Monitor-Sleep/icon.ico" alt="" width="64" height="64"><div><h3>Smart Monitor Sleep</h3><p class="tags">C++17 · Win32 · DDC/CI · Windows · v2.1</p></div></header>
+      <p data-i18n="sms_desc">Lekka, natywna aplikacja Windows, która automatycznie usypia nieużywane monitory dodatkowe i wybudza je po przeniesieniu okna lub ruchu kursora.</p>
+      <p class="mut" data-i18n="sms_features">Indywidualne ustawienia monitorów, fizyczne sterowanie zasilaniem DDC/CI (zależne od sprzętu), czarna nakładka, autostart i motywy jasny oraz ciemny.</p>
+      <div class="cta">
+        <a class="btn main" href="https://github.com/Portfolio-MK05/Portfolio/tree/main/Smart-Monitor-Sleep" data-i18n="sms_source">Kod źródłowy</a>
+        <a class="btn" href="https://github.com/Portfolio-MK05/Portfolio/archive/refs/heads/main.zip" data-i18n="sms_download">Pobierz kod (ZIP repozytorium)</a>
+      </div>
+      <p class="mut" style="font-size:.85rem;margin:12px 0 0" data-i18n="sms_note">Kompilacja według instrukcji README. Gotowy plik EXE nie jest jeszcze dostępny.</p>
+    </article>
     <ul class="links">
       <li><a href="https://www.linkedin.com/in/mikolaj-kwiatkowski-759343365/"><strong>LinkedIn</strong><span data-i18n="proj_li">Doświadczenie, umiejętności, wykształcenie i kontakt</span><i aria-hidden="true">→</i></a></li>
       <li><a href="https://planer-budzetu.netlify.app"><strong>Planer budżetu</strong><span data-i18n="proj_planer">Pełna aplikacja mobilna, system logowania, baza danych firebase i netlify</span><i aria-hidden="true">→</i></a></li>
@@ -159,6 +176,11 @@ footer a{color:var(--ink)}
     fact_licence:'Category B driving licence',
     fact_lang_h:'Languages', fact_lang:'English B2, Spanish A2, German A1',
     fact_int_h:'Interests', fact_int:'artificial intelligence, data science, new technologies',
+    sms_desc:'A lightweight native Windows utility that automatically puts unused secondary monitors to sleep and wakes them when a window moves onto them or the cursor enters.',
+    sms_features:'Per-monitor settings, hardware-dependent DDC/CI power control, black overlay, startup integration and light and dark themes.',
+    sms_source:'View source code',
+    sms_download:'Download source (repository ZIP)',
+    sms_note:'Build using the README instructions. A prebuilt EXE is not yet available.',
     proj_h:'Projects',
     proj_li:'Experience, skills, education and contact',
     proj_planer:'Full mobile app with a login system, Firebase database and Netlify hosting',
